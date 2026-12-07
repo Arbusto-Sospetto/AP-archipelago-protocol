@@ -330,6 +330,9 @@ pub struct Params {
 
 The number of \ships{} (always six) and the rock damage (half of \texttt{hull\_strength}, rounded up) are derived, not configured. Being \texttt{\#[non\_exhaustive]}, \texttt{Params} cannot be built with a literal outside the crate, so we must export a \texttt{Default} and a builder or \texttt{with\_} methods (otherwise nobody can call \texttt{generate}).
 
+\texttt{archipelago\_radius} must not exceed \texttt{i32::MAX / 2}, a consequence of the \texttt{i32}
+coordinates of \texttt{Cell}: \texttt{generate} rejects a larger value with \texttt{GenError}.
+
 \newpage
 \section{Line of sight}
 \label{proto:los}
