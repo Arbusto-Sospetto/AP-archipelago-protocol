@@ -949,8 +949,9 @@ cell filled, its target sunk). Legality is judged at application time, so \textt
     \item \texttt{advance\_round}, in this fixed order: increments the round (the wind changes),
       gives every \island{} its turn in ascending identifier order (a moored \ship{} has waited one
       round more), then checks whether the game has ended (correct declaration, round cap, or no
-      \ship{} afloat). Order and traversal are fixed because both affect the outcome and must be
-      identical in every implementation;
+      \ship{} afloat). If a \ship{} leaves an \island{} before completing its wait, its waiting
+      progress is reset; mooring there again starts a new wait. Order and traversal are fixed because
+      both affect the outcome and must be identical in every implementation;
     \item \texttt{view\_for} is pure and may be called at will;
     \item there is no sinking step: a \ship{} sinks inside the \texttt{apply} that empties its
       hull, never at the end of a round (see the \MD).
