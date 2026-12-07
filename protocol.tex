@@ -889,6 +889,8 @@ pub trait Chart: Sized {
     /// End of round: the round number advances and the Islands take their turn.
     fn advance_round(&mut self) -> Vec<Report>;
 
+    fn learn(&mut self, to: ShipId, clues: &[Clue]);
+
     /// What a Ship is permitted to see.
     fn view_for(&self, ship: ShipId) -> Option<ShipView>;
 
@@ -896,6 +898,8 @@ pub trait Chart: Sized {
     fn spectator_view(&self) -> SpectatorView;
 
     fn outcome(&self) -> Option<Outcome>;
+
+    fn is_sunken(&self, ship: ShipId) -> bool;
 
     fn params(&self) -> Params;
     fn map(&self) -> &impl Map;
