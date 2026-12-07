@@ -163,11 +163,6 @@ The split is deliberate and is a design requirement. The complete state of the g
 exists only in \texttt{AdmiraltyToCartographer}. Because a \ship{} cannot receive a value of that
 type.
 
-\textbf{Every enumeration in this document must be \texttt{\#[non\_exhaustive]}}, without
-exception. This protocol will change repeatedly during
-the semester, and that attribute forces every dependent crate to handle the messages it does not
-recognise instead of failing to compile --- or worse, compiling and being wrong.
-
 \newpage
 \section{Geometry}
 \label{proto:geometry}
