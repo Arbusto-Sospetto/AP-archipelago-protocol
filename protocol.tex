@@ -955,6 +955,11 @@ cell filled, its target sunk). Legality is judged at application time, so \textt
       \ship{} afloat). If a \ship{} leaves an \island{} before completing its wait, its waiting
       progress is reset; mooring there again starts a new wait. Order and traversal are fixed because
       both affect the outcome and must be identical in every implementation;
+    \item in its turn, an \island{} offers its services to every \ship{} moored there, in ascending
+      identifier order. Services such as repairs are automatic: a \ship{} needs nothing beyond
+      mooring to receive them. The \chart{} caps a repair at \texttt{hull\_strength}, drops the
+      history entries it has no record of, and reports \texttt{Repaired} and \texttt{Visitors} only
+      to that \ship{};
     \item \texttt{view\_for} is pure and may be called at will;
     \item there is no sinking step: a \ship{} sinks inside the \texttt{apply} that empties its
       hull, never at the end of a round (see the \MD).
