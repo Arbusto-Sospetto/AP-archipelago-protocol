@@ -884,7 +884,7 @@ pub trait Chart: Sized {
         -> Result<Self::ValidatedAction, Rejection>;
 
     /// Apply an already validated action. Cannot fail.
-    fn apply(&mut self, action: Self::ValidatedAction) -> Vec<Report>;
+    fn apply(&mut self, action: Self::ValidatedAction);
 
     /// End of round: the round number advances and the Islands take their turn.
     fn advance_round(&mut self) -> Vec<Report>;
@@ -926,7 +926,7 @@ cell filled, its target sunk). Legality is judged at application time, so \textt
 \begin{itemize}
     \item \texttt{validate} never mutates and may be called speculatively: a rejected action leaves
       the state untouched;
-    \item the \texttt{Event}s returned by \texttt{apply} are the only record of what happened;
+    \item the \texttt{Event}s returned by \texttt{advance\_round} are the only record of what happened;
     \item \texttt{advance\_round}, in this fixed order: increments the round (the wind changes),
       gives every \island{} its turn in ascending identifier order (a moored \ship{} has waited one
       round more), then checks whether the game has ended (correct declaration, round cap, or no
