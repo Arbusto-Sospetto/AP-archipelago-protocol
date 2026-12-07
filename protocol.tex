@@ -1136,9 +1136,8 @@ pub enum Rejection {
 }
 \end{lstlisting}
 
-\texttt{IslandRefused} covers both ways an \island{} can turn a \ship{} down: refusing it a berth
-when it plays \texttt{Moor}, and refusing to answer when it plays \texttt{AskClue}. One variant
-for one idea.
+\texttt{IslandRefused} only covers an \island{} refusing a \ship{} a berth when it plays
+\texttt{Moor}.
 
 A machine-matchable reason for \texttt{Rejection} is far more useful than a sentence to read.
 \ship{} and \admiralty{} are written by different authors and this could prevent errors. 
