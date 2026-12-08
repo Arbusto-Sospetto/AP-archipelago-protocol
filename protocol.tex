@@ -960,6 +960,9 @@ cell filled, its target sunk). Legality is judged at application time, so \textt
       mooring to receive them. The \chart{} caps a repair at \texttt{hull\_strength}, drops the
       history entries it has no record of, and reports \texttt{Repaired} and \texttt{Visitors} only
       to that \ship{};
+    \item once an \island{} communicates a waiting cost and the \ship{} accepts it, that cost
+      remains fixed for the ongoing wait. An \island{} may still assign different waiting costs to
+      different \ships{} and change its pricing strategy over time, but only for future requests;
     \item \texttt{view\_for} is pure and may be called at will;
     \item there is no sinking step: a \ship{} sinks inside the \texttt{apply} that empties its
       hull, never at the end of a round (see the \MD).
