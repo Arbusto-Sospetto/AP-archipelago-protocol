@@ -995,6 +995,16 @@ pub struct Delivered {
     pub text: String,
     pub from: ShipId,
 }
+
+/// Used by the Admiralty to report inter-Ship communications
+/// to the Cartographer for observation and logging.
+pub struct Relayed {
+    pub round: Round,
+    pub from: ShipId,
+    pub to: ShipId,
+    pub clues: Vec<Clue>,
+    pub text: String,
+}
 \end{lstlisting}
 
 \textbf{The sender is stamped by the \admiralty{} and cannot be forged.} A \ship{} chooses what it
@@ -1077,6 +1087,7 @@ AdmiraltyToCartographer::State {
     events: Vec<Event>,
     /// Which schedule is running. No Ship is ever told this.
     mode: TurnMode,
+    letters: Vec<Relayed>,
 }
 \end{lstlisting}
 
